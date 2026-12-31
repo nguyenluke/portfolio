@@ -1,26 +1,42 @@
-'use client';
+import Image from "next/image";
+import { SITE_CONFIG } from "@/data/site";
 
-import Link from "next/link";
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-[90vh] items-center justify-center ml-96">
-        <div className="text-md flex flex-col justify-center items-start gap-8">
-          <div>
-            __HCMC - videographer / photographer / mixing engineer
-          </div>
-          <div>
-            __available for freelance
-          </div>
-          <div className="flex gap-4">
-            <Link href="https://www.instagram.com/n.luke_creative/">
-              <img src="/instagram-icon.png" alt="Instagram" className="w-6 h-6" />
-            </Link>
-            <Link href="https://www.facebook.com/nguyen.luke.270426?locale=vi_VN">
-              <img src="/facebook-icon.png" alt="Facebook" className="w-6 h-6" />
-            </Link>
-          </div>
-        </div>
-    </div>
+    <main
+      id="main-content"
+      className="mx-auto flex min-h-[calc(100vh-96px)] w-full max-w-5xl items-center justify-center px-6 py-12 md:justify-end md:pr-12 lg:pr-24"
+    >
+      <section aria-label="About" className="flex flex-col items-start gap-8">
+        <h1 className="sr-only">{SITE_CONFIG.title}</h1>
+        <p className="text-base leading-relaxed md:text-lg">
+          {SITE_CONFIG.locationLine}
+        </p>
+        <p className="text-base leading-relaxed md:text-lg">
+          {SITE_CONFIG.availabilityLine}
+        </p>
+        <ul className="flex items-center gap-4">
+          {SITE_CONFIG.socialLinks.map((social) => (
+            <li key={social.id}>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.label} (opens in a new tab)`}
+                className="inline-flex transition-opacity hover:opacity-65"
+              >
+                <Image
+                  src={social.iconSrc}
+                  alt=""
+                  width={24}
+                  height={24}
+                  className="h-6 w-6"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   );
 }
