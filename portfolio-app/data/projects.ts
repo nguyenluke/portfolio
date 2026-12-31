@@ -1,8 +1,8 @@
 export type MediaProject = {
   id: string;
   title: string;
-  client: string;
-  role: string;
+  client?: string;
+  role?: string;
   videoId: string;
 };
 
@@ -12,59 +12,22 @@ export type VideoCategory = {
   projects: MediaProject[];
 };
 
-// TODO: Replace placeholder entries with final links for each video category.
+// TODO: Confirm titles, roles, and category splits once more video links are ready.
 export const VIDEO_CATEGORIES: VideoCategory[] = [
   {
-    id: "music-videos",
-    title: "Music Videos",
+    id: "selected-videos",
+    title: "Selected Videos",
     projects: [
       {
-        id: "mv-perfect-love",
-        title: "The Perfect Love Of Jesus",
-        client: "For Thingsabove",
-        role: "My role: everything",
-        videoId: "IkIwskFwQWs",
+        id: "video-zgyr0kgkgms",
+        title: "Featured Video",
+        videoId: "ZGYr0KgkgMs",
       },
       {
-        id: "mv-nothing-else-closer",
-        title: "Nothing Else x Closer",
-        client: "For Thingsabove",
-        role: "My role: everything",
-        videoId: "0XxY37BWDvA",
-      },
-      {
-        id: "mv-you-saved-me",
-        title: "You saved me x I Could Sing Of Your Love",
-        client: "For Thingsabove",
-        role: "My role: everything",
-        videoId: "9nzESrhPwdY",
-      },
-    ],
-  },
-  {
-    id: "events",
-    title: "Events",
-    projects: [
-      {
-        id: "event-perfect-love",
-        title: "The Perfect Love Of Jesus",
-        client: "For Thingsabove",
-        role: "My role: everything",
-        videoId: "IkIwskFwQWs",
-      },
-      {
-        id: "event-nothing-else-closer",
-        title: "Nothing Else x Closer",
-        client: "For Thingsabove",
-        role: "My role: everything",
-        videoId: "0XxY37BWDvA",
-      },
-      {
-        id: "event-you-saved-me",
-        title: "You saved me x I Could Sing Of Your Love",
-        client: "For Thingsabove",
-        role: "My role: everything",
-        videoId: "9nzESrhPwdY",
+        id: "video-mzihl9hptb8",
+        title: "Lời chứng của Boaz | Official Trailer",
+        client: "New Song Church",
+        videoId: "mzIhL9hPtb8",
       },
     ],
   },

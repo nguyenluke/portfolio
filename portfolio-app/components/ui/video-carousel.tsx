@@ -97,8 +97,12 @@ export default function VideoCarousel({
             <h3 className="text-2xl leading-snug md:text-4xl">
               {currentProject.title}
             </h3>
-            <p className="text-sm md:text-base">{currentProject.client}</p>
-            <p className="text-sm opacity-80">{currentProject.role}</p>
+            {currentProject.client && (
+              <p className="text-sm md:text-base">{currentProject.client}</p>
+            )}
+            {currentProject.role && (
+              <p className="text-sm opacity-80">{currentProject.role}</p>
+            )}
             {hasMultiple && (
               <p className="pt-2 text-xs uppercase tracking-widest opacity-60">
                 {safeIndex + 1} / {projects.length}
