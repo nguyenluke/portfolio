@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 export type PortfolioPhoto = {
   id: string;
@@ -124,6 +124,7 @@ function matchesFolder(
 
 export async function getCloudinaryPhotos(): Promise<CloudinaryGalleryResult> {
   "use cache";
+  cacheTag("cloudinary-photos");
 
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim() ?? "";
   const apiKey = process.env.CLOUDINARY_API_KEY?.trim() ?? "";
@@ -242,7 +243,11 @@ export async function getCloudinaryPhotos(): Promise<CloudinaryGalleryResult> {
       )
     ).sort((a, b) => a.localeCompare(b));
 
-    cacheLife("hours");
+    cacheLife({
+      stale: 60, // 1 min client cache
+      revalidate: 60, // refresh in background from Cloudinary after 1 min
+      expire: 3600,
+    });
     return { status: "ok", photos, categories };
   } catch (error) {
     cacheLife("seconds");
