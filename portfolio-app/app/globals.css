@@ -1,20 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FFF9EA;
-  --foreground: #7F011F;
+  --background: #fff9ea;
+  --foreground: #7f011f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jomolhari), Georgia, serif;
+  --font-serif: var(--font-jomolhari), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-jomolhari), serif;
-  letter-spacing: -2px;
+  font-family: var(--font-jomolhari), Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: #7f011f;
+  color: #fff9ea;
+}
+
+:focus-visible {
+  outline: 2px solid #7f011f;
+  outline-offset: 2px;
 }
