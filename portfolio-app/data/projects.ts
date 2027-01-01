@@ -9,6 +9,7 @@ export type MediaProject = {
 export type VideoCategory = {
   id: string;
   title: string;
+  hideDetails?: boolean;
   projects: MediaProject[];
 };
 
@@ -57,12 +58,49 @@ export const VIDEO_CATEGORIES: VideoCategory[] = [
     ],
   },
   {
-    id: "videos",
-    title: "Videos",
+    id: "my-works",
+    title: "My Works",
+    hideDetails: true,
     projects: [
       {
+        id: "work-picnic",
+        title: "Picnic | 2026",
+        videoId: "58kO2rxWn8s",
+      },
+      {
+        id: "work-dream-montage",
+        title: "Dream montage | 2026",
+        videoId: "BFacMVaSERQ",
+      },
+      {
+        id: "work-christmas",
+        title: "Christmas | 2025",
+        videoId: "44NLpdTTLpE",
+      },
+      {
+        id: "work-nature-poem",
+        title: "Nature poem | 2026",
+        videoId: "KAPcVxfWHwc",
+      },
+      {
+        id: "work-old-market-vibe",
+        title: "Old market vibe | 2024",
+        videoId: "mzDt7qhJeW4",
+      },
+      {
+        id: "work-forest-girl",
+        title: "Forest girl | 2024",
+        videoId: "B_B3HwYGxZY",
+      },
+      {
+        id: "work-gymbros",
+        title: "Gymbros | 2026",
+        videoId: "wh6w3nl1Vik",
+      },
+      {
         id: "video-zgyr0kgkgms",
-        title: "Featured Video",
+        title: "Lời chứng của Boaz | Hành trình tìm thấy hy vọng trong Chúa",
+        client: "New Song Church",
         videoId: "ZGYr0KgkgMs",
       },
       {

@@ -21,6 +21,7 @@ export default function VideosPage() {
             heading={category.title}
             projects={category.projects}
             ariaLabel={`${category.title} carousel`}
+            hideDetails={category.hideDetails}
           />
         </Fragment>
       ))}

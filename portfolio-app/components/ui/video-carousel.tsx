@@ -8,12 +8,14 @@ interface VideoCarouselProps {
   heading?: string;
   projects: readonly MediaProject[];
   ariaLabel: string;
+  hideDetails?: boolean;
 }
 
 export default function VideoCarousel({
   heading,
   projects,
   ariaLabel,
+  hideDetails = false,
 }: VideoCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -69,7 +71,11 @@ export default function VideoCarousel({
         </h2>
       )}
 
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 md:gap-8 lg:gap-12">
+      <div
+        className={`mx-auto grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 md:gap-8 lg:gap-12 ${
+          hideDetails ? "max-w-5xl" : "max-w-7xl"
+        }`}
+      >
         {hasMultiple ? (
           <button
             type="button"
@@ -85,7 +91,11 @@ export default function VideoCarousel({
 
         <div
           aria-live="polite"
-          className="grid min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-2"
+          className={
+            hideDetails
+              ? "min-w-0 w-full"
+              : "grid min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-2"
+          }
         >
           <YouTubeEmbed
             key={currentProject.id}
@@ -93,22 +103,24 @@ export default function VideoCarousel({
             title={currentProject.title}
           />
 
-          <div className="space-y-4">
-            <h3 className="text-2xl leading-snug md:text-4xl">
-              {currentProject.title}
-            </h3>
-            {currentProject.client && (
-              <p className="text-sm md:text-base">{currentProject.client}</p>
-            )}
-            {currentProject.role && (
-              <p className="text-sm opacity-80">{currentProject.role}</p>
-            )}
-            {hasMultiple && (
-              <p className="pt-2 text-xs uppercase tracking-widest opacity-60">
-                {safeIndex + 1} / {projects.length}
-              </p>
-            )}
-          </div>
+          {!hideDetails && (
+            <div className="space-y-4">
+              <h3 className="text-2xl leading-snug md:text-4xl">
+                {currentProject.title}
+              </h3>
+              {currentProject.client && (
+                <p className="text-sm md:text-base">{currentProject.client}</p>
+              )}
+              {currentProject.role && (
+                <p className="text-sm opacity-80">{currentProject.role}</p>
+              )}
+              {hasMultiple && (
+                <p className="pt-2 text-xs uppercase tracking-widest opacity-60">
+                  {safeIndex + 1} / {projects.length}
+                </p>
+              )}
+            </div>
+          )}
         </div>
 
         {hasMultiple ? (
