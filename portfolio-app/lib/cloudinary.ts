@@ -122,6 +122,19 @@ function matchesFolder(
   );
 }
 
+const PREFERRED_CATEGORY_ORDER = ["studio", "outdoor profile", "events"];
+
+function sortCategories(categories: string[]): string[] {
+  return [...categories].sort((a, b) => {
+    const indexA = PREFERRED_CATEGORY_ORDER.indexOf(a.toLowerCase());
+    const indexB = PREFERRED_CATEGORY_ORDER.indexOf(b.toLowerCase());
+    const rankA = indexA === -1 ? Number.MAX_SAFE_INTEGER : indexA;
+    const rankB = indexB === -1 ? Number.MAX_SAFE_INTEGER : indexB;
+    if (rankA !== rankB) return rankA - rankB;
+    return a.localeCompare(b);
+  });
+}
+
 export async function getCloudinaryPhotos(): Promise<CloudinaryGalleryResult> {
   "use cache";
   cacheTag("cloudinary-photos");
@@ -235,13 +248,15 @@ export async function getCloudinaryPhotos(): Promise<CloudinaryGalleryResult> {
       };
     });
 
-    const categories = Array.from(
-      new Set(
-        photos
-          .map((photo) => photo.category)
-          .filter((category): category is string => Boolean(category))
+    const categories = sortCategories(
+      Array.from(
+        new Set(
+          photos
+            .map((photo) => photo.category)
+            .filter((category): category is string => Boolean(category))
+        )
       )
-    ).sort((a, b) => a.localeCompare(b));
+    );
 
     cacheLife({
       stale: 60, // 1 min client cache
