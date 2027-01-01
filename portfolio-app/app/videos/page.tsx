@@ -5,7 +5,7 @@ import { VIDEO_CATEGORIES } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Videos",
-  description: "Music videos, event coverage, and filmmaking work.",
+  description: "Event coverage and selected filmmaking work.",
 };
 
 export default function VideosPage() {
