@@ -142,7 +142,7 @@ export default function PhotoGallery({ photos, categories }: PhotoGalleryProps) 
                 type="button"
                 aria-selected={isActive}
                 onClick={() => handleSelectCategory(category)}
-                className={`cursor-pointer border px-4 py-1.5 text-xs uppercase tracking-wider transition-colors ${
+                className={`cursor-pointer border px-4 py-1.5 text-sm italic transition-colors ${
                   isActive
                     ? "border-[#7F011F] bg-[#7F011F] text-[#FFF9EA]"
                     : "border-[#7F011F]/30 text-[#7F011F] hover:border-[#7F011F]"
@@ -269,7 +269,7 @@ export default function PhotoGallery({ photos, categories }: PhotoGalleryProps) 
                 <p className="text-sm">{activePhoto.caption}</p>
               )}
               {activePhoto.category && (
-                <p className="text-xs uppercase tracking-widest opacity-65">
+                <p className="text-xs italic opacity-75">
                   {activePhoto.category}
                 </p>
               )}

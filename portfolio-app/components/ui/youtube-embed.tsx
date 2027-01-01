@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 interface YouTubeEmbedProps {
   videoId: string;
@@ -13,6 +13,15 @@ export default function YouTubeEmbed({ videoId, title }: YouTubeEmbedProps) {
   const [thumbnailQuality, setThumbnailQuality] = useState<
     "maxresdefault" | "hqdefault"
   >("maxresdefault");
+
+  // Next.js 16 Cache Components preserves hidden routes with React <Activity>.
+  // Resetting when the route hides unmounts the iframe so audio cannot keep
+  // playing or resume on Space/click after navigating away.
+  useLayoutEffect(() => {
+    return () => {
+      setIsLoaded(false);
+    };
+  }, []);
 
   const thumbnailUrl = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/${thumbnailQuality}.jpg`;
 
