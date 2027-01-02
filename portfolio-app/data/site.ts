@@ -16,8 +16,8 @@ export const SITE_CONFIG = {
   fullName: "TRAN TIEN QUOC NGUYEN",
   title: "LUKE — Tran Tien Quoc Nguyen",
   description:
-    "Videographer, photographer, and mixing engineer based in Ho Chi Minh City. Explore selected visual work, event films, and audio projects.",
-  locationLine: "__HCMC - videographer / photographer / mixing engineer",
+    "Videographer, photographer, and sound engineer based in Ho Chi Minh City. Explore selected visual work, event films, and audio projects.",
+  locationLine: "__HCMC - videographer / photographer / sound engineer",
   availabilityLine: "__available for freelance",
   navItems: [
     { id: "about", label: "About", href: "/" },

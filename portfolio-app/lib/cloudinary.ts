@@ -71,10 +71,6 @@ function isStarterSample(resource: CloudinarySearchResource): boolean {
   );
 }
 
-function isCameraFilename(name: string): boolean {
-  return /^(dsc|img|pxl|mvimg|dji)[_-]?\d+/i.test(name.trim());
-}
-
 function formatReadableName(raw: string): string {
   const base = raw.split("/").pop() ?? raw;
   return base.replace(/[-_]+/g, " ").trim();
@@ -216,13 +212,9 @@ export async function getCloudinaryPhotos(): Promise<CloudinaryGalleryResult> {
     const photos: PortfolioPhoto[] = filtered.map((resource) => {
       const customAlt = resource.context?.custom?.alt?.trim();
       const customCaption = resource.context?.custom?.caption?.trim();
-      const displaySource = resource.display_name ?? resource.public_id;
-      const readableName = formatReadableName(displaySource);
-      const showReadableCaption =
-        Boolean(readableName) && !isCameraFilename(readableName);
 
-      const caption = customCaption || (showReadableCaption ? readableName : null);
-      const alt = customAlt || caption || "Portfolio photograph";
+      const caption = customCaption || null;
+      const alt = customAlt || customCaption || "Portfolio photograph";
 
       return {
         id: resource.public_id,
